@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input, points_to_grid, grid_print, grid_find, grid_get
+from aoc.utils import read_input, points_to_grid, grid_print, grid_find, grid_get
 from collections import defaultdict
 
 

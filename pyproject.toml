@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "aoc2025"
+name = "advent-of-code"
 version = "1.0.0"
-description = "Advent of Code 2025 Solutions"
+description = "Advent of Code solutions across years"
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [
@@ -22,8 +22,8 @@ dependencies = [
     "z3-solver>=4.15.4.0",
 ]
 
-[tool.uv]
-# UV configuration - uses requires-python from [project] section
+[tool.hatch.build.targets.wheel]
+packages = ["aoc"]
 
 [tool.black]
 line-length = 88

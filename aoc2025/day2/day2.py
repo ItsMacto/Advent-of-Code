@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 
 # This could be optimized so much but works... glad there are no massive ranges
 def star1() -> int:

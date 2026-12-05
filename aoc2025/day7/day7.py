@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input, to_grid, grid_print, grid_get, grid_find
+from aoc.utils import read_input, to_grid, grid_print, grid_get, grid_find
 from collections import deque
 from functools import cache
 

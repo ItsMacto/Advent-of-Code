@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 import math
 
 BOARD_WIDTH = 101

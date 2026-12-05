@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input, grid_print, grid_find, to_grid, grid_find_all
+from aoc.utils import read_input, grid_print, grid_find, to_grid, grid_find_all
 from collections import deque
 
 def push(grid, location, direction):

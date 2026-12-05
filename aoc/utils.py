@@ -1,6 +1,4 @@
-"""
-Utility functions for Advent of Code 2025
-"""
+"""Utility functions shared across Advent of Code years."""
 
 import inspect
 from pathlib import Path

@@ -1,4 +1,4 @@
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 
 class UnionFind:
     def __init__(self, n) -> None:

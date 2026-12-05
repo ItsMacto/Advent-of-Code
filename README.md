@@ -6,20 +6,103 @@ A rule for myself is I am going to **use no AI besides Copilot tab completions**
 
 ## Progress
 
-### 2025
+Stars update automatically when `submit` gets a right answer.
 
-- Day 1  ⭐️ ⭐️
-- Day 2  ⭐️ ⭐️
-- Day 3  ⭐️ ⭐️
-- Day 4  ⭐️ ⭐️
-- Day 5  ⭐️ ⭐️
-- Day 6  ⭐️ ⭐️
-- Day 7  ⭐️ ⭐️
-- Day 8  ⭐️ ⭐️
-- Day 9  ⭐️ ⭐️
-- Day 10 ⭐️ ⭐️
-- Day 11 ⭐️ ⭐️
-- Day 12 ⭐️ ⭐️
+<!-- progress:start -->
+### 🎄 2026 — 0/24 ⭐️
+
+- Day 1:
+- Day 2:
+- Day 3:
+- Day 4:
+- Day 5:
+- Day 6:
+- Day 7:
+- Day 8:
+- Day 9:
+- Day 10:
+- Day 11:
+- Day 12:
+
+### Past years
+
+<details><summary>2025 — 24/24 ⭐️</summary>
+
+- Day 1: ⭐️⭐️
+- Day 2: ⭐️⭐️
+- Day 3: ⭐️⭐️
+- Day 4: ⭐️⭐️
+- Day 5: ⭐️⭐️
+- Day 6: ⭐️⭐️
+- Day 7: ⭐️⭐️
+- Day 8: ⭐️⭐️
+- Day 9: ⭐️⭐️
+- Day 10: ⭐️⭐️
+- Day 11: ⭐️⭐️
+- Day 12: ⭐️⭐️
+
+</details>
+
+<details><summary>2024 — 27/50 ⭐️</summary>
+
+- Day 1: ⭐️⭐️
+- Day 2: ⭐️⭐️
+- Day 3: ⭐️⭐️
+- Day 4: ⭐️⭐️
+- Day 5: ⭐️⭐️
+- Day 6: ⭐️⭐️
+- Day 7: ⭐️⭐️
+- Day 8: ⭐️⭐️
+- Day 9: ⭐️⭐️
+- Day 10: ⭐️⭐️
+- Day 11: ⭐️⭐️
+- Day 12: ⭐️
+- Day 13: ⭐️⭐️
+- Day 14: ⭐️⭐️
+- Day 15:
+- Day 16:
+- Day 17:
+- Day 18:
+- Day 19:
+- Day 20:
+- Day 21:
+- Day 22:
+- Day 23:
+- Day 24:
+- Day 25:
+
+</details>
+
+<details><summary>2015 — 12/50 ⭐️</summary>
+
+- Day 1: ⭐️⭐️
+- Day 2: ⭐️⭐️
+- Day 3: ⭐️⭐️
+- Day 4: ⭐️⭐️
+- Day 5: ⭐️⭐️
+- Day 6: ⭐️⭐️
+- Day 7:
+- Day 8:
+- Day 9:
+- Day 10:
+- Day 11:
+- Day 12:
+- Day 13:
+- Day 14:
+- Day 15:
+- Day 16:
+- Day 17:
+- Day 18:
+- Day 19:
+- Day 20:
+- Day 21:
+- Day 22:
+- Day 23:
+- Day 24:
+- Day 25:
+
+</details>
+<!-- progress:end -->
 
 ## Setup
 
@@ -40,13 +123,13 @@ cd Advent-of-Code-2025
 uv sync
 ```
 
-3. (Optional) Set up automatic input downloading:
+3. Set up your session cookie (needed for downloading, submitting, and syncing):
    - Get your AOC session cookie:
-     1. Go to https://adventofcode.com/
-     2. Log in
-     3. Open browser DevTools (F12)
-     4. Go to Application/Storage > Cookies
-     5. Find the `session` cookie and copy its value
+     1. Go to https://adventofcode.com/ and log in
+     2. Open DevTools (`Cmd+Option+I` on Mac, `F12` elsewhere)
+     3. Chrome/Edge: **Application** tab > Cookies > `https://adventofcode.com`.
+        Firefox/Safari: **Storage** tab > Cookies > `https://adventofcode.com`
+     4. Copy the value of the `session` cookie (a long hex string)
 
    - Create `.aoc_session` file in the project root:
      ```bash
@@ -57,6 +140,8 @@ uv sync
      ```bash
      export AOC_SESSION="YOUR_SESSION_COOKIE_HERE"
      ```
+
+   - The cookie expires after about a month, so refresh it at the start of each event.
 
 ## Usage
 
@@ -72,9 +157,18 @@ Create a day for a **past year**:
 uv run main.py create 5 --year 2024
 ```
 
+`create` downloads the input automatically if the puzzle is unlocked. If it wasn't (or your cookie had expired), fetch it later with:
+```bash
+uv run main.py download 5            # current year
+uv run main.py download 5 -y 2024    # past year
+uv run main.py download 5 --force    # overwrite an existing input.txt
+```
+
+Days are validated per year: 2015-2024 have 25 days, 2025 onward has 12.
+
 This creates a folder structure:
 ```
-aoc2025/day5/
+aoc2026/day5/
 ├── day5.py      (boilerplate with star1() and star2() functions)
 ├── input.txt    (will have your downloaded input if session cookie is set)
 └── test.txt     (empty, for test data)
@@ -99,38 +193,54 @@ Run a day from a **past year**:
 uv run main.py run 5 --year 2024
 ```
 
+### Submit answers
+
+```bash
+uv run main.py submit 5              # current year
+uv run main.py submit 5 -y 2024      # past year
+```
+
+`submit` checks which part you're on, runs that part's `star1()`/`star2()`, asks for confirmation, and posts the answer. A right answer adds the star to the Progress section of this README. It won't submit `0`/`None`, so leftover boilerplate never costs you a wrong-answer timeout.
+
+If you submitted on the website instead, pull your stars into the README with:
+```bash
+uv run main.py sync                  # current year
+uv run main.py sync -y 2015          # past year
+```
+
+The current year is always shown at the top of Progress; when a new year starts, the previous one moves into the collapsed "Past years" list automatically. Don't edit between the `progress:start`/`progress:end` markers by hand beyond the star lines.
+
 ## Project Structure
 
 ```
 Advent-of-Code-2025/
-├── main.py                 # CLI for creating and running days
-├── download_input.py       # Download inputs from AoC
+├── main.py                 # CLI: create, download, run, submit, sync
+├── progress.py             # Renders the README Progress section
 ├── boilerplate.py          # Template for new days
 ├── pyproject.toml          # UV/Python configuration
 ├── .aoc_session            # Session cookie (git-ignored)
-├── README.md
-├── .gitignore
-├── aoc2024/                # Previous year's solutions
-└── aoc2025/                # Current year's solutions
-    ├── __init__.py
-    ├── utils/
-    │   ├── __init__.py
-    │   └── utils.py        # Helper functions (grid, input reading, etc.)
+├── aoc/
+│   └── utils.py            # Helpers shared by every year (input reading, grids, ...)
+├── aoc2015/
+├── aoc2024/
+├── aoc2025/
+└── aoc2026/
     ├── day1/
     │   ├── day1.py
     │   ├── input.txt
     │   └── test.txt
-    ├── day2/
     └── ...
 ```
 
+A new year needs no setup: `create` makes the `aocYYYY/` folder on first use.
+
 ## Utilities
 
-The `aoc2025/utils/utils.py` module provides helpful functions:
+The `aoc/utils.py` module provides helpful functions for every year:
 
 ### Input Reading
 ```python
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 
 # Read input.txt as list of lines (default)
 data = read_input()
@@ -152,7 +262,7 @@ data = read_input("other.txt")
 Each day follows this template:
 
 ```python
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 
 
 def star1() -> int:
@@ -174,62 +284,7 @@ if __name__ == "__main__":
 
 When you run a day's solution, you'll see output like:
 ```
-🎄 Running 2025 Day 1:
+🎄 Running 2026 Day 1:
   ⭐ Star 1: ####
   ⭐ Star 2: ####
 ```
-
-### Past Years
-## 2024
-- Day 1: ⭐️⭐️
-- Day 2: ⭐️⭐️
-- Day 3: ⭐️⭐️
-- Day 4: ⭐️⭐️
-- Day 5: ⭐️⭐️
-- Day 6: ⭐️⭐️
-- Day 7: ⭐️⭐️
-- Day 8: ⭐️⭐️
-- Day 9: ⭐️⭐️
-- Day 10:⭐️⭐️
-- Day 11:⭐️⭐️
-- Day 12:⭐️
-- Day 13:⭐️⭐️
-- Day 14:⭐️⭐️
-- Day 15:
-- Day 16:
-- Day 17:
-- Day 18:
-- Day 19:
-- Day 20:
-- Day 21:
-- Day 22:
-- Day 23:
-- Day 24:
-- Day 25:
-
-## 2015
-- Day 1: ⭐️⭐️
-- Day 2: ⭐️⭐️
-- Day 3: ⭐️⭐️
-- Day 4: 
-- Day 5: 
-- Day 6: 
-- Day 7: 
-- Day 8: 
-- Day 9: 
-- Day 10:
-- Day 11:
-- Day 12:
-- Day 13:
-- Day 14:
-- Day 15:
-- Day 16:
-- Day 17:
-- Day 18:
-- Day 19:
-- Day 20:
-- Day 21:
-- Day 22:
-- Day 23:
-- Day 24:
-- Day 25:

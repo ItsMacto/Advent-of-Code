@@ -1,5 +1,5 @@
 # from aoc2024.utils.utils import read_input
-from aoc2025.utils.utils import read_input
+from aoc.utils import read_input
 
 def star1():
     # data = read_input(fileName="test.txt")
