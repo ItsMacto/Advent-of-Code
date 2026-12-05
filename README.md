@@ -2,7 +2,7 @@
 
 My solutions for [Advent of Code](https://adventofcode.com/) in Python with set up tools/utils for multiple years.
 
-A rule for myself is I am going to **use no AI besides Copilot tab completions** and no hinting at what I want to solve with comments. Only after I solve it myself will I go back and see better ways of doing it with an LLM.
+A rule for myself is I am going to **use no AI. Only after I solve it myself will I go back and see better ways of doing it with an LLM.
 
 ## Progress
 
